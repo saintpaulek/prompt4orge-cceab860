@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { and, asc, count, desc, eq, like, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, like, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertSavedPrompt, InsertUser, User, collectionItems, collections, promptVersions, prompts, savedPrompts, unlockCodeAudits, unlockCodes, unlockRedemptionAudits, users } from "../drizzle/schema";
 import { ENV } from "./_core/env";
@@ -151,11 +151,12 @@ export async function getUserById(userId: number) {
   return result[0];
 }
 
-type CatalogInput = { search?: string; category?: string; access?: "ALL" | "FREE" | "LOCKED"; sort?: "NEWEST" | "OLDEST" | "POPULAR"; limit: number; offset: number };
+type CatalogInput = { search?: string; category?: string; categories?: string[]; access?: "ALL" | "FREE" | "LOCKED"; sort?: "NEWEST" | "OLDEST" | "POPULAR"; limit: number; offset: number };
 
 function catalogConditions(input: CatalogInput) {
   const conditions = [];
-  if (input.category && input.category !== "ALL") conditions.push(eq(prompts.category, input.category));
+  if (input.categories?.length) conditions.push(inArray(prompts.category, input.categories));
+  else if (input.category && input.category !== "ALL") conditions.push(eq(prompts.category, input.category));
   if (input.access && input.access !== "ALL") conditions.push(eq(prompts.access, input.access));
   if (input.search?.trim()) {
     const term = `%${input.search.trim()}%`;

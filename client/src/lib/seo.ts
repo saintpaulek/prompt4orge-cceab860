@@ -15,25 +15,25 @@ export type SeoRoute = {
 
 export const SITE_NAME = "PromptForge";
 export const SITE_ORIGIN = "https://www.promptforge.com.ng";
-export const DEFAULT_DESCRIPTION = "Create clear, structured AI prompts in under 60 seconds for content, marketing, code, business, and customer engagement.";
+export const DEFAULT_DESCRIPTION = "Create clear, structured AI prompts for content, marketing, code, business, and customer engagement.";
 export const SHARE_IMAGE = `${SITE_ORIGIN}/manus-storage/promptforge-builder-illustration-desktop_1bdd6b30.webp`;
 
 const routes: Record<string, SeoRoute> = {
   "/": {
     title: "AI Prompt Builder for Better Results | PromptForge",
-    description: "Create clear, structured AI prompts in under 60 seconds for content, marketing, code, business, and customer engagement.",
+    description: "Create clear, structured AI prompts for content, marketing, code, business, and customer engagement.",
     canonicalPath: "/",
     indexable: true,
   },
   "/library": {
-    title: "AI Prompt Library: 3,000+ Ready-to-Use Prompts | PromptForge",
-    description: "Search 3,000+ structured AI prompts for marketing, social media, SEO, finance, customer service, automation, and more.",
+    title: "Searchable AI Prompt Library | PromptForge",
+    description: "Search and filter practical AI prompts by task, category, and access level, then preview or customize available prompts in the Builder.",
     canonicalPath: "/library",
     indexable: true,
   },
   "/pricing": {
-    title: "PromptForge Lifetime Access | Unlock 3,000+ AI Prompts",
-    description: "Get lifetime access to PromptForge's searchable prompt library and builder for ₦10,000 or $10, with access across devices.",
+    title: "PromptForge Pricing | Free and Lifetime Access",
+    description: "Compare free Builder and Library access with Lifetime member prompts for ₦10,000 or $10, including payment verification and code-redemption steps.",
     canonicalPath: "/pricing",
     indexable: true,
   },
@@ -147,14 +147,14 @@ const blogSeo: Record<string, { title: string; description: string }> = {
   "best-ai-prompts-for-whatsapp-business-nigeria": { title: "Best AI Prompts for WhatsApp Business in Nigeria (2026)", description: "Build clearer WhatsApp customer replies, campaigns, payment reminders, and follow-up workflows for Nigerian businesses." },
   "midjourney-image-prompts-that-look-african": { title: "How to Create Midjourney / Image Prompts That Actually Look African", description: "A practical guide to place, people, styling, light, and cultural detail for grounded African visual concepts." },
   "prompt-engineering-cheat-sheet-freelancers": { title: "Prompt Engineering Cheat Sheet for Freelancers", description: "A compact framework for turning client goals into reusable prompts for research, proposals, content, delivery, and review." },
-  "ready-to-use-ai-prompts-nigerian-social-media-managers": { title: "15 Ready-to-Use AI Prompts for Nigerian Social Media Managers", description: "Practical prompts for content calendars, captions, community replies, campaign ideas, and performance reviews." },
+  "ready-to-use-ai-prompts-nigerian-social-media-managers": { title: "AI Prompts for Nigerian Social Media Managers", description: "Practical prompts for content calendars, captions, community replies, campaign ideas, and performance reviews." },
   "write-better-client-proposals-with-ai": { title: "How to Write Better Client Proposals with AI (Freelancer Guide)", description: "Use AI to clarify scope, mirror client priorities, show your method, and reduce proposal ambiguity." },
   "chatgpt-prompts-selling-instagram-tiktok-nigeria": { title: "Best ChatGPT Prompts for Selling on Instagram & TikTok in Nigeria", description: "Create platform-native hooks, product explanations, objection replies, and short-form sales assets." },
   "ai-prompts-virtual-assistants-remote-workers-africa": { title: "AI Prompts for Virtual Assistants & Remote Workers in Africa", description: "Prompts for inbox triage, meeting notes, research, SOPs, handovers, and client communication." },
   "high-converting-sales-copy-ai-nigerian-examples": { title: "How to Generate High-Converting Sales Copy with AI (Nigerian Examples)", description: "A practical framework for offers, objections, proof, urgency, and calls to action without unsupported hype." },
   "free-vs-paid-ai-prompt-tools-creators": { title: "Free vs Paid AI Prompt Tools – Honest Comparison for Creators", description: "How to decide whether a prompt tool earns a place in your workflow based on repeat use and time saved." },
-  "promptforge-build-production-ready-prompts-60-seconds": { title: "PromptForge Tutorial: How to Build Production-Ready Prompts in 60 Seconds", description: "A step-by-step tour of choosing a category, shaping the brief, reviewing output, and saving a reusable prompt." },
-  "ai-image-prompt-formulas-african-brands-creators": { title: "10 AI Image Prompt Formulas That Work for African Brands & Creators", description: "Reusable visual formulas for product scenes, portraits, campaigns, editorial images, and social content." },
+  "promptforge-build-production-ready-prompts-60-seconds": { title: "PromptForge Tutorial: From Brief to Reusable AI Prompt", description: "A step-by-step tour of choosing a category, shaping the brief, reviewing output, and saving a reusable prompt." },
+  "ai-image-prompt-formulas-african-brands-creators": { title: "A Repeatable AI Image Prompt Formula for African Brands & Creators", description: "Reusable visual formulas for product scenes, portraits, campaigns, editorial images, and social content." },
   "nigerian-businesses-ai-prompts-save-time-money": { title: "How Nigerian Businesses Are Using AI Prompts to Save Time & Make More Money", description: "Where structured prompts can improve customer service, sales follow-up, content operations, and internal documents." },
 };
 
@@ -232,8 +232,8 @@ export function createContactFaqJsonLd() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "How quickly will I hear back?",
-        acceptedAnswer: { "@type": "Answer", text: "Messages are read personally, and the usual response time is within 24 hours." },
+        name: "When is support available?",
+        acceptedAnswer: { "@type": "Answer", text: "Support is available Monday–Saturday, 8:00 AM–8:00 PM GMT+1." },
       },
       {
         "@type": "Question",

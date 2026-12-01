@@ -1,0 +1,20 @@
+{
+  "routes": [
+    { "path": "/", "title": "PromptForge Builder" },
+    { "path": "/library", "title": "Prompt Library" },
+    { "path": "/pricing", "title": "Pricing" },
+    { "path": "/about", "title": "About PromptForge" },
+    { "path": "/contact", "title": "Contact PromptForge" },
+    { "path": "/auth", "title": "Sign in" },
+    { "path": "/account", "title": "Account" },
+    { "path": "/admin/unlocks", "title": "Admin unlocks" },
+    { "path": "/blog", "title": "PromptForge Blog" },
+    { "path": "/blog/:slug", "title": "PromptForge Article" },
+    { "path": "/guides/:slug", "title": "Prompt Engineering Guide" },
+    { "path": "/guides/prompt-engineering-basics", "title": "Prompt Engineering Basics" },
+    { "path": "/guides/prompt-engineering-for-marketing", "title": "Prompt Engineering for Marketing" },
+    { "path": "/guides/evaluate-and-improve-ai-prompts", "title": "Evaluate and Improve AI Prompts" },
+    { "path": "/guides/promptforge-workflow-case-study", "title": "PromptForge Workflow Case Study" },
+    { "path": "/author/promptforge-editorial-team", "title": "PromptForge Editorial Team" }
+  ]
+}

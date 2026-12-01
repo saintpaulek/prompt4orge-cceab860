@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLibraryTransfer, getLibraryActionLabel, LIBRARY_CATEGORIES } from "./PromptLibrary";
+import { buildCatalogInput, buildLibraryTransfer, getLibraryActionLabel, LIBRARY_CATEGORIES, LIBRARY_FILTER_GROUPS } from "./PromptLibrary";
 
 describe("PromptLibrary category selector", () => {
   it("lists the Nigeria Business Growth & WhatsApp flagship category exactly once", () => {
@@ -17,9 +17,15 @@ describe("PromptLibrary category selector", () => {
     expect(LIBRARY_CATEGORIES).toContain("Banking & Fintech Engagement");
   });
 
+  it("serializes grouped categories as the exact underlying catalog values", () => {
+    const seoGroup = LIBRARY_FILTER_GROUPS.find(item => item.id === "seo-content");
+    expect(seoGroup?.values).toEqual(["SEO", "SEO & Content Optimization", "Content Strategy", "Blogging & Articles"]);
+    expect(buildCatalogInput("", "seo-content", "ALL")).toEqual({ search: undefined, categories: seoGroup?.values, access: "ALL", sort: "NEWEST", limit: 60, offset: 0 });
+  });
+
   it("restores both actions for free prompts", () => {
     expect(getLibraryActionLabel("copy", false)).toBe("Copy");
-    expect(getLibraryActionLabel("builder", false)).toBe("Use in Builder");
+    expect(getLibraryActionLabel("builder", false)).toBe("Customize in Builder");
     expect(buildLibraryTransfer({ id: "1", title: "Brief", category: "SMM", promptBody: "ROLE...", access: "FREE" })).toEqual({ title: "Brief", category: "SMM", promptBody: "ROLE..." });
   });
 

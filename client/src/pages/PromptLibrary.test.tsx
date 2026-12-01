@@ -37,7 +37,7 @@ describe("PromptLibrary loading and retry states", () => {
     const children = React.Children.toArray(element.props.children);
     const clearButton = children.find(child => React.isValidElement(child) && child.type === "button");
 
-    expect(markup).toContain("No work orders match this search.");
+    expect(markup).toContain("No prompts match these filters.");
     expect(markup).toContain("Clear filters");
     expect(markup).toContain("empty-illustration");
     if (React.isValidElement(clearButton)) {
@@ -55,7 +55,7 @@ describe("PromptLibrary loading and retry states", () => {
   });
 
   it("formats clear retry feedback for success and failure outcomes", () => {
-    expect(getRetryFeedback(true, 12)).toEqual({ title: "Catalog refreshed", description: "12 work orders are ready." });
+    expect(getRetryFeedback(true, 12)).toEqual({ title: "Catalog refreshed", description: "12 prompts loaded on this page." });
     expect(getRetryFeedback(false)).toEqual({ title: "Catalog refresh failed", description: "Check your connection and try again." });
   });
 

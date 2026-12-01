@@ -1,3 +1,7 @@
+export const bankingUseCases = ["Loan application status updates", "EMI payment reminders", "KYC document collection", "Fraud alert confirmation", "Product cross-sell", "Salary-account onboarding", "Financial-literacy series", "Customer retention campaign"] as const;
+export const bankingGoals = ["Increase compliant engagement", "Reduce missed payments", "Improve onboarding completion", "Drive product inquiries", "Increase customer retention", "Educate customers clearly"] as const;
+export const bankingChannels = ["WhatsApp Business API", "SMS campaign", "WhatsApp + SMS", "Email + in-app", "AI video + social", "Omnichannel campaign"] as const;
+
 export const platformOptions: Record<string, string[]> = {
   "Social Media": ["Instagram", "TikTok", "X / Twitter", "LinkedIn", "Facebook", "Threads", "Pinterest", "YouTube Community", "Snapchat", "Reddit", "Telegram", "WhatsApp Channels"],
   "Writing & Content": ["Blog / Website", "Medium", "Substack", "Ghost", "LinkedIn Articles", "Google Docs", "Notion", "Newsletter", "Ebook", "Press release", "Case study", "White paper"],

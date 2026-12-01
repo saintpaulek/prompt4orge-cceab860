@@ -32,7 +32,7 @@ export const appRouter = router({
     }),
   }),
   catalog: router({
-    list: publicProcedure.input(z.object({ search: z.string().optional(), category: z.string().optional(), access: z.enum(["ALL", "FREE", "LOCKED"]).default("ALL"), sort: z.enum(["NEWEST", "OLDEST", "POPULAR"]).default("NEWEST"), limit: z.number().int().min(1).max(100).default(60), offset: z.number().int().min(0).default(0) })).query(async ({ ctx, input }) => {
+    list: publicProcedure.input(z.object({ search: z.string().optional(), category: z.string().optional(), categories: z.array(z.string().trim().min(1).max(120)).min(1).max(32).optional(), access: z.enum(["ALL", "FREE", "LOCKED"]).default("ALL"), sort: z.enum(["NEWEST", "OLDEST", "POPULAR"]).default("NEWEST"), limit: z.number().int().min(1).max(100).default(60), offset: z.number().int().min(0).default(0) })).query(async ({ ctx, input }) => {
       const [items, total] = await Promise.all([listPrompts(input, ctx.user ?? undefined), countPrompts(input)]);
       return { items, total };
     }),

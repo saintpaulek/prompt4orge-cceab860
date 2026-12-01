@@ -36,6 +36,19 @@ export function scorePrompt(prompt: string) {
   return { score, checks, suggestions: qualityDimensions.filter((_, index) => !checks[index].passed).map((dimension) => dimension.suggestion) };
 }
 
+export type BriefCompletenessInput = { brief: string; audience: string; goal: string; constraints: string };
+export type BriefCompletenessCheck = { id: string; label: string; suggestion: string; complete: boolean };
+
+export function getBriefCompleteness(input: BriefCompletenessInput) {
+  const checks: BriefCompletenessCheck[] = [
+    { id: "subject", label: "Product or subject", suggestion: "Add the product or subject.", complete: Boolean(input.brief.trim()) },
+    { id: "audience", label: "Audience", suggestion: "Describe your audience.", complete: Boolean(input.audience.trim()) },
+    { id: "outcome", label: "Intended outcome", suggestion: "Specify the intended outcome.", complete: Boolean(input.goal.trim()) },
+    { id: "constraints", label: "Important constraints", suggestion: "Add important constraints.", complete: Boolean(input.constraints.trim()) },
+  ];
+  return { checks };
+}
+
 export function refinePrompt(prompt: string, action: RefineAction | "none") {
   if (action === "none") return prompt;
   const instructions: Record<RefineAction, string> = {

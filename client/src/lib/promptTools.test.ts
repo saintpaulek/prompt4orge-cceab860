@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractPromptVariables, formatPromptExport, optimizePromptForPlatform, refinePrompt, replacePromptVariables, scorePrompt } from "./promptTools";
+import { extractPromptVariables, formatPromptExport, getBriefCompleteness, optimizePromptForPlatform, refinePrompt, replacePromptVariables, scorePrompt } from "./promptTools";
 
 describe("prompt product helpers", () => {
   it("extracts unique square-bracket and moustache variables", () => {
@@ -15,6 +15,20 @@ describe("prompt product helpers", () => {
     expect(result.score).toBeGreaterThan(0);
     expect(result.score).toBeLessThan(100);
     expect(result.suggestions.length).toBeGreaterThan(0);
+  });
+
+  it("checks explicit brief completeness fields with actionable suggestions, not a quality score", () => {
+    const empty = getBriefCompleteness({ brief: "", audience: "", goal: "", constraints: "" });
+    expect(empty.checks.map(check => check.suggestion)).toEqual([
+      "Add the product or subject.",
+      "Describe your audience.",
+      "Specify the intended outcome.",
+      "Add important constraints.",
+    ]);
+    expect(empty.checks.every(check => !check.complete)).toBe(true);
+    const complete = getBriefCompleteness({ brief: "A launch", audience: "New customers", goal: "Introduce the product", constraints: "Verify all claims" });
+    expect(complete.checks.every(check => check.complete)).toBe(true);
+    expect(complete).not.toHaveProperty("score");
   });
 
   it("adds typed refinement and platform guidance", () => {

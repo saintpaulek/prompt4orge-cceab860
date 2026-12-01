@@ -18,7 +18,7 @@ describe("PromptForge SEO metadata", () => {
     const indexHtml = fs.readFileSync(path.resolve(process.cwd(), "client/index.html"), "utf8");
     expect((indexHtml.match(/G-HD22HVTFD4/g) ?? []).length).toBe(2);
     expect((indexHtml.match(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-HD22HVTFD4/g) ?? []).length).toBe(1);
-    expect(indexHtml.indexOf("<!-- Google tag (gtag.js) -->")).toBeGreaterThan(indexHtml.indexOf("<head>"));
+    expect(indexHtml.indexOf("window.gtag('config', 'G-HD22HVTFD4')")).toBeGreaterThan(indexHtml.indexOf("<body>"));
   });
 
   it("normalizes trailing slashes and query strings", () => {
@@ -40,7 +40,13 @@ describe("PromptForge SEO metadata", () => {
 
   it("uses search-intent titles and descriptions across all public pages", () => {
     expect(getSeoRoute("/").title).toContain("AI Prompt Builder");
-    expect(getSeoRoute("/library").title).toContain("3,000+");
+    expect(getSeoRoute("/library").title).toBe("Searchable AI Prompt Library | PromptForge");
+    expect(getSeoRoute("/library").description).not.toContain("3,000+");
+    const blogTitles = ["/blog/ready-to-use-ai-prompts-nigerian-social-media-managers", "/blog/promptforge-build-production-ready-prompts-60-seconds", "/blog/ai-image-prompt-formulas-african-brands-creators"].map(path => getSeoRoute(path).title);
+    expect(blogTitles.join(" ")).not.toMatch(/\b(?:10|15)\b|\b60 seconds?\b/i);
+    expect(blogTitles[0]).toContain("AI Prompts for Nigerian Social Media Managers");
+    expect(blogTitles[1]).toContain("From Brief to Reusable AI Prompt");
+    expect(blogTitles[2]).toContain("A Repeatable AI Image Prompt Formula");
     expect(getSeoRoute("/pricing").description).toContain("₦10,000 or $10");
     expect(getSeoRoute("/about").description).toContain("reliable AI instructions");
     expect(getSeoRoute("/contact").description).toContain("email or WhatsApp");
@@ -78,7 +84,8 @@ describe("PromptForge SEO metadata", () => {
     const faq = createContactFaqJsonLd();
     expect(faq["@type"]).toBe("FAQPage");
     expect(faq.mainEntity).toHaveLength(4);
-    expect(faq.mainEntity[0].name).toBe("How quickly will I hear back?");
+    expect(faq.mainEntity[0].name).toBe("When is support available?");
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe("Support is available Monday–Saturday, 8:00 AM–8:00 PM GMT+1.");
   });
 
   it("uses the paid domain for absolute canonical URLs", () => {
